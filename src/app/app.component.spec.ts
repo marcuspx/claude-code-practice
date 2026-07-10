@@ -195,16 +195,46 @@ describe('AppComponent (Calculator)', () => {
     expect(() => component.pressToggleSign()).not.toThrow();
   });
 
-  // 🎯 YOUR TURN — after implementing EXERCISE 1:
-  //   display shows "5" → press +/- → display should show "-5"
+  // display shows "5" → press +/- → display should show "-5"
   it('should change a positive number to negative when +/- is pressed', () => {
-    pending('Student exercise — implement pressToggleSign() first, then write this test');
+    component.pressDigit('5');
+    component.pressToggleSign();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('-5');
   });
 
-  // 🎯 YOUR TURN — after implementing EXERCISE 1:
-  //   display shows "-5" → press +/- → display should show "5"
+  // display shows "-5" → press +/- → display should show "5"
   it('should change a negative number to positive when +/- is pressed', () => {
-    pending('Student exercise — implement pressToggleSign() first, then write this test');
+    component.pressDigit('5');
+    component.pressToggleSign();
+    component.pressToggleSign();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('5');
+  });
+
+  // Edge case: toggling the sign of "0" must stay "0", not "-0"
+  it('should keep the display as "0" when toggling sign of zero', () => {
+    component.pressToggleSign();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('0');
+  });
+
+  // Edge case: decimal numbers must toggle correctly too
+  it('should toggle the sign of a decimal number correctly', () => {
+    component.pressDigit('3');
+    component.pressDigit('.');
+    component.pressDigit('5');
+    component.pressToggleSign();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('-3.5');
   });
 
   // ─── EXERCISE 2 — pressPercent() ─────────────────────────────────────────────

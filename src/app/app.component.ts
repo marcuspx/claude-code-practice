@@ -146,10 +146,17 @@ export class AppComponent {
    * Remember to handle the edge case where the display is '0'.
    */
   pressToggleSign(): void {
-    // TODO: implement me!
-    // Step 1 – convert this.display to a number
-    // Step 2 – multiply by -1
-    // Step 3 – assign the result back to this.display (as a string)
+    const currentValue = parseFloat(this.display);
+
+    // Validación: si el display no es un número parseable, no hacer nada.
+    if (isNaN(currentValue)) {
+      return;
+    }
+
+    const toggled = currentValue * -1;
+
+    // Evitar mostrar "-0" cuando el valor es cero.
+    this.display = toggled === 0 ? '0' : toggled.toString();
   }
 
   /**
