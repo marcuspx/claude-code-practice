@@ -252,10 +252,48 @@ describe('AppComponent (Calculator)', () => {
     expect(() => component.pressPercent()).not.toThrow();
   });
 
-  // 🎯 YOUR TURN — after implementing EXERCISE 2:
-  //   display shows "50" → press % → display should show "0.5"
+  // display shows "50" → press % → display should show "0.5"
   it('should divide the displayed number by 100 when % is pressed', () => {
-    pending('Student exercise — implement pressPercent() first, then write this test');
+    component.pressDigit('5');
+    component.pressDigit('0');
+    component.pressPercent();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('0.5');
+  });
+
+  // Edge case: 200 → 2
+  it('should convert 200 to 2 when % is pressed', () => {
+    component.pressDigit('2');
+    component.pressDigit('0');
+    component.pressDigit('0');
+    component.pressPercent();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('2');
+  });
+
+  // Edge case: percent of zero must stay "0"
+  it('should keep the display as "0" when converting zero to percent', () => {
+    component.pressPercent();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('0');
+  });
+
+  // Edge case: negative numbers must convert to their negative percent
+  it('should convert a negative number to its negative percent', () => {
+    component.pressDigit('5');
+    component.pressDigit('0');
+    component.pressToggleSign();
+    component.pressPercent();
+    fixture.detectChanges();
+
+    const displayEl = fixture.nativeElement.querySelector('.display__value');
+    expect(displayEl.textContent.trim()).toBe('-0.5');
   });
 
 });
