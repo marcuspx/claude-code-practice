@@ -296,4 +296,56 @@ describe('AppComponent (Calculator)', () => {
     expect(displayEl.textContent.trim()).toBe('-0.5');
   });
 
+  // ─── EXERCISE 3 — toggleTheme() ──────────────────────────────────────────────
+
+  // The theme toggle button must exist in the rendered HTML
+  it('should have a theme toggle button in the template', () => {
+    const buttons: NodeListOf<HTMLButtonElement> =
+      fixture.nativeElement.querySelectorAll('button');
+    const btn = Array.from(buttons).find(b => b.textContent?.trim().includes('Dark'));
+    expect(btn).toBeTruthy();
+  });
+
+  // Calling toggleTheme() must never throw
+  it('toggleTheme() should not throw an error when called', () => {
+    expect(() => component.toggleTheme()).not.toThrow();
+  });
+
+  it('should switch isLightMode from false to true when toggled once', () => {
+    expect(component.isLightMode).toBe(false);
+    component.toggleTheme();
+    expect(component.isLightMode).toBe(true);
+  });
+
+  it('should switch isLightMode back to false when toggled twice', () => {
+    component.toggleTheme();
+    component.toggleTheme();
+    expect(component.isLightMode).toBe(false);
+  });
+
+  it('should apply the "light" class to the calculator when isLightMode is true', () => {
+    component.toggleTheme();
+    fixture.detectChanges();
+
+    const calculatorEl = fixture.nativeElement.querySelector('.calculator');
+    expect(calculatorEl.classList.contains('light')).toBe(true);
+  });
+
+  it('should update the toggle button label to "☀️ Light" when in light mode', () => {
+    component.toggleTheme();
+    fixture.detectChanges();
+
+    const themeBtn = fixture.nativeElement.querySelector('.theme-toggle');
+    expect(themeBtn.textContent.trim()).toBe('☀️ Light');
+  });
+
+  it('should revert the toggle button label to "🌙 Dark" when toggled back', () => {
+    component.toggleTheme();
+    component.toggleTheme();
+    fixture.detectChanges();
+
+    const themeBtn = fixture.nativeElement.querySelector('.theme-toggle');
+    expect(themeBtn.textContent.trim()).toBe('🌙 Dark');
+  });
+
 });
